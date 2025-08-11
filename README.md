@@ -24,7 +24,7 @@ It consists of a Generator and a Discriminator that are trained together in an a
 - Supports saving and loading trained model weights.
 
 ## 📂 Project Structure
-.
+
 ├── GAN-generative_adversarial_neural_network_.py   
 ├── README.md                                       
 
@@ -50,13 +50,12 @@ Images are:
 
 ## 📊 Training Details
 - Loss Functions:
-- - Generator: Binary Crossentropy
-- - Discriminator: Binary Crossentropy
+  - Generator: Binary Crossentropy
+  - Discriminator: Binary Crossentropy
 
 - Optimizers:
-- - Generator: Adam (lr = 0.0001)
-
-- - Discriminator: Adam (lr = 0.00001)
+  - Generator: Adam (lr = 0.0001)
+  - Discriminator: Adam (lr = 0.00001)
 
 - Batch Size: 128
 - Epochs: 20 (configurable)
