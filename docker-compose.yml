@@ -1,0 +1,41 @@
+# Production-style stack:  docker compose up --build   ->  http://localhost:8080
+# Train first (writes ./backend/artifacts):  docker compose run --rm trainer
+services:
+  backend:
+    build: ./backend
+    environment:
+      GAN_MODEL_DIR: /app/artifacts
+      GAN_ALLOW_UNTRAINED: ${GAN_ALLOW_UNTRAINED:-true}
+      GAN_CORS_ORIGINS: ""          # UI and API share an origin through nginx
+      GAN_LOG_LEVEL: INFO
+    volumes:
+      - ./backend/artifacts:/app/artifacts:ro
+    restart: unless-stopped
+    expose:
+      - "8000"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  trainer:
+    build: ./backend
+    profiles: ["train"]
+    command: ["python", "-m", "fashiongan.ml.train", "--output-dir", "/app/artifacts", "--epochs", "30"]
+    volumes:
+      - ./backend/artifacts:/app/artifacts
+      - keras-datasets:/home/app/.keras
+    # On a Linux host with the NVIDIA container toolkit, uncomment to train on the GPU
+    # (and use a tensorflow[and-cuda] image):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+
+volumes:
+  keras-datasets:

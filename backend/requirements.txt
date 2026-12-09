@@ -1,0 +1,9 @@
+# Runtime dependencies (kept in sync with pyproject.toml).
+tensorflow>=2.16,<2.22
+keras>=3.3,<4
+numpy>=1.26
+pillow>=10.0
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+pydantic-settings>=2.2

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Model outputs (large binaries; publish via releases or object storage instead)
+backend/artifacts/
+*.keras
+*.h5
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Env and editor
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
